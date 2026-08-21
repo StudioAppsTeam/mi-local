@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Xiaomi device",
+        "description": "Choose the type of device you want to control over LAN.",
+        "data": {
+          "device_type": "Device type"
+        }
+      },
+      "airfryer": {
+        "title": "Connect Xiaomi Air Fryer",
+        "description": "Enter the device's local IP and token. The model is auto-detected if left blank.",
+        "data": {
+          "host": "IP address",
+          "token": "Token (32 hex characters)",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the device. Check the IP and token.",
+      "unsupported_model": "The detected model is not supported yet.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "airfryer": "Air fryer"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": { "name": "Status" },
+      "left_time": { "name": "Time left" },
+      "target_temperature": { "name": "Target temperature" },
+      "device_fault": { "name": "Device fault" },
+      "appoint_time_left": { "name": "Scheduled time left" },
+      "turn_pot": { "name": "Turn pot notice" }
+    },
+    "number": {
+      "target_temperature": { "name": "Target temperature" },
+      "target_time": { "name": "Target time" },
+      "appoint_time": { "name": "Scheduled start" }
+    },
+    "switch": {
+      "cook": { "name": "Cook" },
+      "preheat": { "name": "Preheat" }
+    },
+    "button": {
+      "pause": { "name": "Pause" },
+      "resume": { "name": "Resume" }
+    },
+    "select": {
+      "food_quanty": {
+        "name": "Food quantity",
+        "state": {
+          "none": "None",
+          "single": "Single",
+          "double": "Double",
+          "half": "Half",
+          "full": "Full"
+        }
+      }
+    }
+  }
+}

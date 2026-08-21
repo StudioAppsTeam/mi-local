@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir dispositivo Xiaomi",
+        "description": "Elige el tipo de dispositivo que quieres controlar por LAN.",
+        "data": {
+          "device_type": "Tipo de dispositivo"
+        }
+      },
+      "airfryer": {
+        "title": "Conectar freidora de aire Xiaomi",
+        "description": "Introduce la IP y el token local del dispositivo. El modelo se detecta automáticamente si lo dejas en blanco.",
+        "data": {
+          "host": "Dirección IP",
+          "token": "Token (32 caracteres hex)",
+          "model": "Modelo"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con el dispositivo. Comprueba la IP y el token.",
+      "unsupported_model": "El modelo detectado no está soportado todavía.",
+      "unknown": "Error inesperado."
+    },
+    "abort": {
+      "already_configured": "Este dispositivo ya está configurado."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "airfryer": "Freidora de aire"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": { "name": "Estado" },
+      "left_time": { "name": "Tiempo restante" },
+      "target_temperature": { "name": "Temperatura objetivo" },
+      "device_fault": { "name": "Fallo del dispositivo" },
+      "appoint_time_left": { "name": "Tiempo programado restante" },
+      "turn_pot": { "name": "Aviso de voltear" }
+    },
+    "number": {
+      "target_temperature": { "name": "Temperatura objetivo" },
+      "target_time": { "name": "Tiempo objetivo" },
+      "appoint_time": { "name": "Inicio programado" }
+    },
+    "switch": {
+      "cook": { "name": "Cocinar" },
+      "preheat": { "name": "Precalentar" }
+    },
+    "button": {
+      "pause": { "name": "Pausar" },
+      "resume": { "name": "Reanudar" }
+    },
+    "select": {
+      "food_quanty": {
+        "name": "Cantidad de comida",
+        "state": {
+          "none": "Ninguna",
+          "single": "Individual",
+          "double": "Doble",
+          "half": "Media",
+          "full": "Completa"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "mi_local",
+  "name": "Mi Local",
+  "version": "0.2.0",
+  "iot_class": "local_polling",
+  "config_flow": true,
+  "documentation": "https://github.com/StudioAppsTeam/mi-local",
+  "issue_tracker": "https://github.com/StudioAppsTeam/mi-local/issues",
+  "requirements": ["python-miio>=0.5.12"],
+  "dependencies": [],
+  "codeowners": ["@StudioAppsTeam"]
+}
