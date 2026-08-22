@@ -58,6 +58,13 @@ use a different MIoT layout and aren't supported yet.
 | `button` | Resume | Resumes a paused cook |
 | `select` | Food quantity | None / Single / Double / Half / Full |
 
+## Lovelace cards
+
+Ready-to-use dashboard cards for the air fryer (status card + full control
+card with progress bar, +/- buttons and actions) are in
+[`docs/lovelace-cards.md`](docs/lovelace-cards.md). They require
+[`custom:button-card`](https://github.com/custom-cards/button-card) from HACS.
+
 ## Installation
 
 ### Via HACS (custom repository)
