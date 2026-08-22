@@ -51,12 +51,14 @@ class FryerCookSwitch(FryerEntity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        return self.coordinator.data.is_on
+        return self._resolve_optimistic(self.coordinator.data.is_on)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
+        self._set_optimistic(True)
         await self.coordinator.async_call(self.coordinator.device.start_cook)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
+        self._set_optimistic(False)
         await self.coordinator.async_call(self.coordinator.device.cancel_cooking)
 
 
@@ -71,14 +73,17 @@ class FryerPreheatSwitch(FryerEntity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        return self.coordinator.data.preheat_switch == PreheatSwitch.ON
+        real_value = self.coordinator.data.preheat_switch == PreheatSwitch.ON
+        return self._resolve_optimistic(real_value)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
+        self._set_optimistic(True)
         await self.coordinator.async_call(
             self.coordinator.device.set_preheat_switch, PreheatSwitch.ON.value
         )
 
     async def async_turn_off(self, **kwargs: Any) -> None:
+        self._set_optimistic(False)
         await self.coordinator.async_call(
             self.coordinator.device.set_preheat_switch, PreheatSwitch.OFF.value
         )
