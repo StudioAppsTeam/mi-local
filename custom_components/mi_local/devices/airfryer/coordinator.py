@@ -25,7 +25,7 @@ _LOGGER = logging.getLogger(__name__)
 # refreshing right after sending a command can still read the pre-command
 # status, making entities flip back and forth for a couple of seconds. A
 # short settle delay before the follow-up refresh avoids that race.
-COMMAND_SETTLE_DELAY = 1.5
+COMMAND_SETTLE_DELAY = 0.3
 
 
 class FryerCoordinator(DataUpdateCoordinator[FryerStatus]):

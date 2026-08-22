@@ -92,9 +92,11 @@ class FryerNumber(FryerEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
-        return self.entity_description.value_fn(self.coordinator.data)
+        real_value = self.entity_description.value_fn(self.coordinator.data)
+        return self._resolve_optimistic(real_value)
 
     async def async_set_native_value(self, value: float) -> None:
+        self._set_optimistic(value)
         await self.coordinator.async_call(
             self.entity_description.set_fn, self.coordinator.device, value
         )
