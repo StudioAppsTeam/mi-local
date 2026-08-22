@@ -133,10 +133,6 @@ class FryerStatus:
         return self._data.get("left_time")
 
     @property
-    def appoint_time(self) -> int | None:
-        return self._data.get("appoint_time")
-
-    @property
     def appoint_time_left(self) -> int | None:
         return self._data.get("appoint_time_left")
 
@@ -181,9 +177,6 @@ class FryerMiot(MiotDevice):
 
     def set_target_time(self, value: int) -> Any:
         return self.set_property("target_time", value)
-
-    def set_appoint_time(self, value: int) -> Any:
-        return self.set_property("appoint_time", value)
 
     def set_food_quanty(self, value: int) -> Any:
         return self.set_property("food_quanty", value)

@@ -45,8 +45,7 @@
     },
     "number": {
       "target_temperature": { "name": "Temperatura objetivo" },
-      "target_time": { "name": "Tiempo objetivo" },
-      "appoint_time": { "name": "Inicio programado" }
+      "target_time": { "name": "Tiempo objetivo" }
     },
     "switch": {
       "cook": { "name": "Cocinar" },

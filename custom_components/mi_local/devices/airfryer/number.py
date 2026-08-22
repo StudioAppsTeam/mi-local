@@ -61,18 +61,6 @@ NUMBER_DESCRIPTIONS: tuple[FryerNumberDescription, ...] = (
         value_fn=lambda status: status.target_time,
         set_fn=lambda device, value: device.set_target_time(int(value)),
     ),
-    FryerNumberDescription(
-        key="appoint_time",
-        translation_key="appoint_time",
-        native_unit_of_measurement=UnitOfTime.MINUTES,
-        native_min_value=MIN_TARGET_TIME,
-        native_max_value=MAX_TARGET_TIME,
-        native_step=1,
-        mode=NumberMode.BOX,
-        icon="mdi:clock-start",
-        value_fn=lambda status: status.appoint_time,
-        set_fn=lambda device, value: device.set_appoint_time(int(value)),
-    ),
 )
 
 

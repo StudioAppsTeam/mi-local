@@ -48,11 +48,10 @@ use a different MIoT layout and aren't supported yet.
 | `sensor` | Time left | Minutes remaining in the current cook |
 | `sensor` | Target temperature | Configured temperature, in °C |
 | `sensor` | Device fault | Error code, if any |
-| `sensor` | Scheduled time left | Minutes remaining on a scheduled start |
+| `sensor` | Scheduled time left | Minutes remaining on a delayed start set from another app (read-only) |
 | `sensor` | Turn pot notice | Warns when the food needs flipping mid-cook |
 | `number` | Target temperature | Editable, 40–200 °C |
 | `number` | Target time | Editable, 1–1440 min |
-| `number` | Scheduled start | Editable, 1–1440 min, delays the start of cooking |
 | `switch` | Cook | Starts/cancels cooking |
 | `switch` | Preheat | Enables/disables the preheat phase |
 | `button` | Pause | Pauses the current cook |
