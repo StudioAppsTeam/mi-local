@@ -7,7 +7,9 @@ raises UpdateFailed, which HA turns into entity unavailability.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
+from typing import Any, Callable
 
 from miio import DeviceException
 from homeassistant.core import HomeAssistant
@@ -18,6 +20,12 @@ from .const import SCAN_INTERVAL
 from .fryer import FryerMiot, FryerStatus
 
 _LOGGER = logging.getLogger(__name__)
+
+# The device doesn't apply a status change (e.g. cancel_cooking) instantly —
+# refreshing right after sending a command can still read the pre-command
+# status, making entities flip back and forth for a couple of seconds. A
+# short settle delay before the follow-up refresh avoids that race.
+COMMAND_SETTLE_DELAY = 1.5
 
 
 class FryerCoordinator(DataUpdateCoordinator[FryerStatus]):
@@ -37,3 +45,9 @@ class FryerCoordinator(DataUpdateCoordinator[FryerStatus]):
             return await self.hass.async_add_executor_job(self.device.status)
         except (DeviceException, OSError) as err:
             raise UpdateFailed(f"Error communicating with the air fryer: {err}") from err
+
+    async def async_call(self, func: Callable[..., Any], *args: Any) -> None:
+        """Run a device write command, then refresh once it has settled."""
+        await self.hass.async_add_executor_job(func, *args)
+        await asyncio.sleep(COMMAND_SETTLE_DELAY)
+        await self.async_request_refresh()

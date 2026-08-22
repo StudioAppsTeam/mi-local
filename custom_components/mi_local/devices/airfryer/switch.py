@@ -54,12 +54,10 @@ class FryerCookSwitch(FryerEntity, SwitchEntity):
         return self.coordinator.data.is_on
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        await self.hass.async_add_executor_job(self.coordinator.device.start_cook)
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_call(self.coordinator.device.start_cook)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self.hass.async_add_executor_job(self.coordinator.device.cancel_cooking)
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_call(self.coordinator.device.cancel_cooking)
 
 
 class FryerPreheatSwitch(FryerEntity, SwitchEntity):
@@ -76,13 +74,11 @@ class FryerPreheatSwitch(FryerEntity, SwitchEntity):
         return self.coordinator.data.preheat_switch == PreheatSwitch.ON
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        await self.hass.async_add_executor_job(
+        await self.coordinator.async_call(
             self.coordinator.device.set_preheat_switch, PreheatSwitch.ON.value
         )
-        await self.coordinator.async_request_refresh()
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self.hass.async_add_executor_job(
+        await self.coordinator.async_call(
             self.coordinator.device.set_preheat_switch, PreheatSwitch.OFF.value
         )
-        await self.coordinator.async_request_refresh()

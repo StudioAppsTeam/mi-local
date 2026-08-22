@@ -107,7 +107,6 @@ class FryerNumber(FryerEntity, NumberEntity):
         return self.entity_description.value_fn(self.coordinator.data)
 
     async def async_set_native_value(self, value: float) -> None:
-        await self.hass.async_add_executor_job(
+        await self.coordinator.async_call(
             self.entity_description.set_fn, self.coordinator.device, value
         )
-        await self.coordinator.async_request_refresh()

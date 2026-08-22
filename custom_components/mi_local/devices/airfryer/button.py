@@ -66,7 +66,6 @@ class FryerButton(FryerEntity, ButtonEntity):
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
 
     async def async_press(self) -> None:
-        await self.hass.async_add_executor_job(
+        await self.coordinator.async_call(
             self.entity_description.press_fn, self.coordinator.device
         )
-        await self.coordinator.async_request_refresh()

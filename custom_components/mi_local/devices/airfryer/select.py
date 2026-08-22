@@ -52,7 +52,4 @@ class FryerFoodQuantitySelect(FryerEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         value = FOOD_QUANTITY_OPTIONS[option].value
-        await self.hass.async_add_executor_job(
-            self.coordinator.device.set_food_quanty, value
-        )
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_call(self.coordinator.device.set_food_quanty, value)
