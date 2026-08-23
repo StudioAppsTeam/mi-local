@@ -16,7 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from ...const import DOMAIN
-from .const import SCAN_INTERVAL
+from .const import SCAN_INTERVAL_ACTIVE, SCAN_INTERVAL_IDLE
 from .fryer import FryerMiot, FryerStatus
 
 _LOGGER = logging.getLogger(__name__)
@@ -36,15 +36,24 @@ class FryerCoordinator(DataUpdateCoordinator[FryerStatus]):
             hass,
             _LOGGER,
             name=f"{DOMAIN}_airfryer",
-            update_interval=SCAN_INTERVAL,
+            update_interval=SCAN_INTERVAL_IDLE,
         )
         self.device = device
 
     async def _async_update_data(self) -> FryerStatus:
         try:
-            return await self.hass.async_add_executor_job(self.device.status)
+            status = await self.hass.async_add_executor_job(self.device.status)
         except (DeviceException, OSError) as err:
             raise UpdateFailed(f"Error communicating with the air fryer: {err}") from err
+
+        # Poll faster while the device is actively doing something (cooking,
+        # preheating, keeping warm...) so time-sensitive info like the
+        # turn-pot notice doesn't sit stale for up to 30s; back off to the
+        # idle interval otherwise to avoid hammering the device for nothing.
+        self.update_interval = (
+            SCAN_INTERVAL_ACTIVE if status.is_on else SCAN_INTERVAL_IDLE
+        )
+        return status
 
     async def async_call(self, func: Callable[..., Any], *args: Any) -> None:
         """Run a device write command, then refresh once it has settled."""

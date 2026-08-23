@@ -18,7 +18,8 @@ SUPPORTED_MODELS: dict[str, str] = {
     MODEL_MAF10A: "Mi Smart Air Fryer EU 6.5L",
 }
 
-SCAN_INTERVAL = timedelta(seconds=30)
+SCAN_INTERVAL_IDLE = timedelta(seconds=30)
+SCAN_INTERVAL_ACTIVE = timedelta(seconds=5)
 
 MIN_TARGET_TEMPERATURE = 40
 MAX_TARGET_TEMPERATURE = 200
